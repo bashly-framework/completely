@@ -34,13 +34,7 @@ describe Installer do
     end
 
     context 'when BASH_COMPLETION_USER_DIR is set' do
-      around do |example|
-        original = ENV['BASH_COMPLETION_USER_DIR']
-        ENV['BASH_COMPLETION_USER_DIR'] = '/tmp/completely-user-dir'
-        example.run
-      ensure
-        ENV['BASH_COMPLETION_USER_DIR'] = original
-      end
+      before { ENV['BASH_COMPLETION_USER_DIR'] = '/tmp/completely-user-dir' }
 
       it 'uses BASH_COMPLETION_USER_DIR/completions' do
         expect(subject.target_path).to eq '/tmp/completely-user-dir/completions/completely-test'
@@ -48,13 +42,7 @@ describe Installer do
     end
 
     context 'when XDG_DATA_HOME is set' do
-      around do |example|
-        original = ENV['XDG_DATA_HOME']
-        ENV['XDG_DATA_HOME'] = '/tmp/completely-xdg'
-        example.run
-      ensure
-        ENV['XDG_DATA_HOME'] = original
-      end
+      before { ENV['XDG_DATA_HOME'] = '/tmp/completely-xdg' }
 
       it 'uses XDG_DATA_HOME/bash-completion/completions' do
         expect(subject.target_path).to eq '/tmp/completely-xdg/bash-completion/completions/completely-test'
@@ -62,13 +50,7 @@ describe Installer do
     end
 
     context 'when BASH_COMPLETION_USER_DIR has multiple entries' do
-      around do |example|
-        original = ENV['BASH_COMPLETION_USER_DIR']
-        ENV['BASH_COMPLETION_USER_DIR'] = ':/tmp/completely-first:/tmp/completely-second'
-        example.run
-      ensure
-        ENV['BASH_COMPLETION_USER_DIR'] = original
-      end
+      before { ENV['BASH_COMPLETION_USER_DIR'] = ':/tmp/completely-first:/tmp/completely-second' }
 
       it 'uses the first non-empty entry' do
         expect(subject.target_path).to eq '/tmp/completely-first/completions/completely-test'

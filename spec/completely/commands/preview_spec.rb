@@ -32,8 +32,6 @@ describe Commands::Preview do
       ENV['COMPLETELY_CONFIG_PATH'] = 'spec/tmp/hello.yml'
     end
 
-    after { ENV['COMPLETELY_CONFIG_PATH'] = nil }
-
     it 'outputs the generated script to STDOUT' do
       expect { subject.execute %w[preview] }
         .to output_approval('cli/generated-script')
