@@ -48,10 +48,7 @@ describe Commands::Generate do
       ENV['COMPLETELY_CONFIG_PATH'] = 'spec/tmp/hello.yml'
     end
 
-    after do
-      ENV['COMPLETELY_CONFIG_PATH'] = nil
-      system 'rm -f hello.bash'
-    end
+    after { system 'rm -f hello.bash' }
 
     it 'generates the bash script to hello.bash' do
       expect { subject.execute %w[generate] }.to output_approval('cli/generate/custom-path-env')
@@ -65,10 +62,6 @@ describe Commands::Generate do
     before do
       reset_tmp_dir
       ENV['COMPLETELY_OUTPUT_PATH'] = outfile
-    end
-
-    after do
-      ENV['COMPLETELY_OUTPUT_PATH'] = nil
     end
 
     it 'generates the bash script to the requested path' do

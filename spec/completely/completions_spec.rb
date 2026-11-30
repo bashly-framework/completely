@@ -89,7 +89,6 @@ describe Completions do
 
     context 'when COMPLETELY_DEBUG is set' do
       before { ENV['COMPLETELY_DEBUG'] = '1' }
-      after  { ENV['COMPLETELY_DEBUG'] = nil }
 
       it 'adds an additional debug snippet to the script' do
         expect(subject.script).to match_approval('completions/script-with-debug')

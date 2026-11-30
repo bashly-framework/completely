@@ -3,13 +3,9 @@ describe Commands::Test do
 
   before do
     system 'cp lib/completely/templates/flat-config/sample.yaml completely.yaml'
-    ENV['COMPLETELY_CONFIG_PATH'] = nil
   end
 
-  after do
-    system 'rm -f completely.yaml'
-    ENV['COMPLETELY_CONFIG_PATH'] = nil
-  end
+  after { system 'rm -f completely.yaml' }
 
   context 'with --help' do
     it 'shows long usage' do

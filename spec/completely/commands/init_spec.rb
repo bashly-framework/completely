@@ -64,8 +64,6 @@ describe Commands::Init do
       ENV['COMPLETELY_CONFIG_PATH'] = 'spec/tmp/hello.yml'
     end
 
-    after { ENV['COMPLETELY_CONFIG_PATH'] = nil }
-
     it 'creates a new sample file with the requested name' do
       expect { subject.execute %w[init] }
         .to output_approval('cli/init/custom-path-env')
