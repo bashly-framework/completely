@@ -432,6 +432,13 @@ completely_options:
   complete_options: -o nosort
 ```
 
+## Alternatives
+
+[crazy-complete](https://github.com/crazy-complete/crazy-complete) generates
+native completion scripts for Bash, Zsh, and Fish. It also accepts Completely
+definition files, so existing configurations can be reused for Zsh and Fish
+without rewriting.
+
 ## Contributing / Support
 
 If you experience any issue, have a question or a suggestion, or if you wish
